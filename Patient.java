@@ -1,0 +1,19 @@
+class Patient {
+    String patientName;
+    int age;
+    int daysAdmitted;
+    double dailyCharge;
+    Patient(String name, int age, int days, double charge) {
+        patientName = name;
+        this.age = age;
+        daysAdmitted = days;
+        dailyCharge = charge;
+    }
+    double calculateTotalBill() {
+        double total = daysAdmitted * dailyCharge;
+        if (daysAdmitted > 7) {
+            total = total - (0.10 * total);
+        }
+        return total;
+    }
+}
